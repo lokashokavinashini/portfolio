@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Skills Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .role-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .role-tab {
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .role-tab:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .role-tab.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .skill-title {
+            font-size: 1.4em;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .skill-status {
+            display: flex;
+            gap: 8px;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-planned {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .skill-progress {
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .skill-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .skill-card.expanded .skill-details {
+            max-height: 2000px;
+        }
+
+        .detail-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .detail-section h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .item-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .item-list.planned li:before {
+            content: "○";
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .project-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .expand-icon {
+            font-size: 1.5em;
+            color: #667eea;
+            transition: transform 0.3s;
+        }
+
+        .skill-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .filter-section {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .role-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Tech Skills Portfolio</h1>
+            <p>Data Engineering • Solutions Architecture • AI/ML Engineering</p>
+        </header>
+
+        <div class="role-tabs">
+            <div class="role-tab active" data-role="data-engineer">Data Engineer</div>
+            <div class="role-tab" data-role="solutions-architect">Solutions Architect</div>
+            <div class="role-tab" data-role="ai-engineer">AI/ML Engineer</div>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">All Skills</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="filter-btn" data-filter="in-progress">In Progress</button>
+            <button class="filter-btn" data-filter="planned">Planned</button>
+        </div>
+
+        <!-- Data Engineer Section -->
+        <div class="content-section active" id="data-engineer">
+            <div class="skills-grid" id="de-skills"></div>
+        </div>
+
+        <!-- Solutions Architect Section -->
+        <div class="content-section" id="solutions-architect">
+            <div class="skills-grid" id="sa-skills"></div>
+        </div>
+
+        <!-- AI Engineer Section -->
+        <div class="content-section" id="ai-engineer">
+            <div class="skills-grid" id="ai-skills"></div>
+        </div>
+    </div>
+
+    <script>
+        const skillsData = {
+            'data-engineer': [
+                {
+                    title: 'SQL & Database Management',
+                    progress: 85,
+                    status: 'completed',
+                    courses: [
+                        'The Complete SQL Bootcamp (Udemy)',
+                        'PostgreSQL for Everybody (Coursera)',
+                        'Advanced SQL for Data Scientists (DataCamp)'
+                    ],
+                    certifications: [
+                        'Oracle Database SQL Certified Associate',
+                        'Microsoft Azure Database Administrator'
+                    ],
+                    projects: [
+                        { title: 'Retail Inventory System', desc: 'Built complete database with complex queries and optimization' },
+                        { title: 'Employee Management DB', desc: 'Implemented triggers, stored procedures, and views' },
+                        { title: 'Sales Data Warehouse', desc: 'Designed star schema with dimension tables' }
+                    ],
+                    planned: ['Advanced Database Design Patterns']
+                },
+                {
+                    title: 'Python Programming',
+                    progress: 90,
+                    status: 'completed',
+                    courses: [
+                        'Python for Data Engineering (DataCamp)',
+                        'Data Engineering with Python (Coursera - IBM)',
+                        'Advanced Python Programming (Udemy)'
+                    ],
+                    certifications: [
+                        'PCAP - Certified Associate in Python Programming'
+                    ],
+                    projects: [
+                        { title: 'API ETL Pipeline', desc: 'Extract data from REST APIs and load to PostgreSQL' },
+                        { title: 'Data Validation Framework', desc: 'Built using Pandas and Great Expectations' },
+                        { title: 'Log Parser Tool', desc: 'Process server logs and generate analytics reports' }
+                    ],
+                    planned: ['Python Performance Optimization']
+                },
+                {
+                    title: 'Apache Spark & Big Data',
+                    progress: 70,
+                    status: 'in-progress',
+                    courses: [
+                        'Apache Spark with Python (Udemy)',
+                        'Big Data Specialization (Coursera)',
+                        'Spark Performance Tuning'
+                    ],
+                    certifications: [
+                        'Databricks Certified Data Engineer Associate'
+                    ],
+                    projects: [
+                        { title: 'Large CSV Processor', desc: 'Process 10GB+ files using PySpark' },
+                        { title: 'Streaming Pipeline', desc: 'Real-time data processing with Spark Streaming' },
+                        { title: 'Clickstream Analytics', desc: 'Batch processing of web analytics data' }
+                    ],
+                    planned: ['Cloudera Certified Data Engineer']
+                },
+                {
+                    title: 'Cloud Platforms (AWS/Azure/GCP)',
+                    progress: 75,
+                    status: 'completed',
+                    courses: [
+                        'AWS Data Analytics Specialty (A Cloud Guru)',
+                        'Azure Data Engineering (Udemy)',
+                        'GCP Data Engineering (Coursera)'
+                    ],
+                    certifications: [
+                        'AWS Certified Data Analytics Specialty',
+                        'Microsoft Azure Data Engineer Associate'
+                    ],
+                    projects: [
+                        { title: 'AWS Data Lake', desc: 'S3-based data lake with Lambda processing' },
+                        { title: 'Azure Data Factory Pipeline', desc: 'End-to-end ETL with Synapse integration' },
+                        { title: 'BigQuery Analytics', desc: 'Real-time dashboard with GCP services' }
+                    ],
+                    planned: ['Google Cloud Professional Data Engineer']
+                },
+                {
+                    title: 'Apache Airflow & Orchestration',
+                    progress: 60,
+                    status: 'in-progress',
+                    courses: [
+                        'Apache Airflow: The Hands-On Guide (Udemy)',
+                        'Data Pipelines with Airflow (DataCamp)'
+                    ],
+                    certifications: [],
+                    projects: [
+                        { title: 'Multi-Step DAG', desc: 'Orchestrate complex data pipeline with dependencies' },
+                        { title: 'Incremental Load System', desc: 'Daily data updates with error handling' }
+                    ],
+                    planned: ['Astronomer Certification for Apache Airflow', 'Advanced Airflow Patterns Course']
+                },
+                {
+                    title: 'Data Modeling & Warehousing',
+                    progress: 80,
+                    status: 'completed',
+                    courses: [
+                        'Data Warehouse Concepts (Coursera)',
+                        'Dimensional Data Modeling (Pluralsight)',
+                        'Snowflake Data Warehousing'
+                    ],
+                    certifications: [
+                        'Snowflake SnowPro Core Certification'
+                    ],
+                    projects: [
+                        { title: 'E-commerce Data Model', desc: 'Dimensional model with fact and dimension tables' },
+                        { title: 'SCD Type 2 Implementation', desc: 'Slowly changing dimensions for historical tracking' },
+                        { title: 'HR Analytics Data Mart', desc: 'Star schema for employee analytics' }
+                    ],
+                    planned: ['dbt Analytics Engineering Certification']
+                },
+                {
+                    title: 'Docker & Kubernetes',
+                    progress: 50,
+                    status: 'in-progress',
+                    courses: [
+                        'Docker and Kubernetes Complete Guide (Udemy)',
+                        'Docker for Data Science (DataCamp)'
+                    ],
+                    certifications: [],
+                    projects: [
+                        { title: 'Containerized ETL', desc: 'Docker container for Python data pipeline' },
+                        { title: 'Multi-Container Setup', desc: 'Database and processing services with Docker Compose' }
+                    ],
+                    planned: ['Certified Kubernetes Application Developer', 'Kubernetes for Data Engineers']
+                },
+                {
+                    title: 'Data Quality & Testing',
+                    progress: 40,
+                    status: 'planned',
+                    courses: [],
+                    certifications: [],
+                    projects: [],
+                    planned: [
+                        'Data Quality Fundamentals (DataCamp)',
+                        'CDMP Certification',
+                        'Project: Data Quality Framework with Great Expectations',
+                        'Project: Automated Testing for Data Transformations'
+                    ]
+                }
+            ],
+            'solutions-architect': [
+                {
+                    title: 'Cloud Architecture (AWS/Azure/GCP)',
+                    progress: 80,
+                    status: 'completed',
+                    courses: [
+                        'AWS Solutions Architect (A Cloud Guru)',
+                        'Azure Solutions Architect (Pluralsight)',
+                        'Google Cloud Architect (Coursera)'
+                    ],
+                    certifications: [
+                        'AWS Certified Solutions Architect - Associate',
+                        'Microsoft Azure Solutions Architect Expert'
+                    ],
+                    projects: [
+                        { title: 'Multi-Tier Web App', desc: 'Highly available architecture with auto-scaling' },
+                        { title: 'Disaster Recovery Solution', desc: 'Cross-region replication and failover' },
+                        { title: 'Hybrid Cloud Architecture', desc: 'On-premise to cloud integration' }
+                    ],
+                    planned: ['AWS Solutions Architect Professional', 'GCP Professional Cloud Architect']
+                },
+                {
+                    title: 'Networking & Security',
+                    progress: 70,
+                    status: 'completed',
+                    courses: [
+                        'Cloud Networking Fundamentals (Pluralsight)',
+                        'AWS Security Fundamentals',
+                        'Network Security Design (Coursera)'
+                    ],
+                    certifications: [
+                        'AWS Certified Security Specialty',
+                        'CompTIA Security+'
+                    ],
+                    projects: [
+                        { title: 'VPC Architecture', desc: 'Public/private subnets with NAT gateway' },
+                        { title: 'Zero-Trust Security', desc: 'Implemented zero-trust architecture principles' },
+                        { title: 'Secure Network Topology', desc: 'VPN, firewall rules, and access controls' }
+                    ],
+                    planned: ['Cisco CCNA']
+                },
+                {
+                    title: 'Infrastructure as Code',
+                    progress: 85,
+                    status: 'completed',
+                    courses: [
+                        'Terraform: Up and Running',
+                        'AWS CloudFormation Master Class (Udemy)',
+                        'Infrastructure as Code (Pluralsight)'
+                    ],
+                    certifications: [
+                        'HashiCorp Certified: Terraform Associate'
+                    ],
+                    projects: [
+                        { title: 'Complete Infrastructure', desc: 'Provisioned entire stack using Terraform' },
+                        { title: 'Reusable Templates', desc: 'CloudFormation templates for common patterns' },
+                        { title: 'GitOps Workflow', desc: 'Automated infrastructure deployment pipeline' }
+                    ],
+                    planned: ['AWS Certified DevOps Engineer - Professional']
+                },
+                {
+                    title: 'Microservices & Containers',
+                    progress: 75,
+                    status: 'completed',
+                    courses: [
+                        'Microservices Architecture (Coursera)',
+                        'Docker and Kubernetes for Architects (Udemy)',
+                        'Service Mesh with Istio'
+                    ],
+                    certifications: [
+                        'Certified Kubernetes Administrator (CKA)'
+                    ],
+                    projects: [
+                        { title: 'E-commerce Microservices', desc: 'Complete microservices architecture design' },
+                        { title: 'Service Discovery', desc: 'Load balancing and service mesh implementation' },
+                        { title: 'API Gateway Pattern', desc: 'Authentication and routing for microservices' }
+                    ],
+                    planned: ['AWS Certified Advanced Networking']
+                },
+                {
+                    title: 'Databases & Storage Solutions',
+                    progress: 70,
+                    status: 'in-progress',
+                    courses: [
+                        'Database Design and Architecture (Udemy)',
+                        'NoSQL Database Systems (Coursera)',
+                        'Cloud Storage Solutions'
+                    ],
+                    certifications: [
+                        'AWS Certified Database Specialty'
+                    ],
+                    projects: [
+                        { title: 'Polyglot Persistence', desc: 'Multi-database architecture for different use cases' },
+                        { title: 'Caching Strategy', desc: 'Redis implementation for performance' },
+                        { title: 'Database Sharding', desc: 'Horizontal scaling for high-traffic apps' }
+                    ],
+                    planned: ['MongoDB Certified DBA']
+                },
+                {
+                    title: 'System Design & Scalability',
+                    progress: 65,
+                    status: 'in-progress',
+                    courses: [
+                        'Grokking System Design Interview (Educative)',
+                        'Scalability & System Design (Udemy)',
+                        'Distributed Systems (MIT)'
+                    ],
+                    certifications: [],
+                    projects: [
+                        { title: 'URL Shortener', desc: 'Designed scalable URL shortening service' },
+                        { title: 'Video Streaming Platform', desc: 'Architecture for Netflix-like service' },
+                        { title: 'Distributed Cache', desc: 'High-performance caching system design' }
+                    ],
+                    planned: ['TOGAF 9 Certified']
+                },
+                {
+                    title: 'DevOps & CI/CD',
+                    progress: 80,
+                    status: 'completed',
+                    courses: [
+                        'DevOps Foundations (LinkedIn Learning)',
+                        'Jenkins CI/CD and DevOps (Udemy)',
+                        'GitLab CI Pipelines'
+                    ],
+                    certifications: [
+                        'AWS Certified DevOps Engineer'
+                    ],
+                    projects: [
+                        { title: 'Complete CI/CD Pipeline', desc: 'Automated testing and deployment' },
+                        { title: 'Blue-Green Deployment', desc: 'Zero-downtime deployment strategy' },
+                        { title: 'Automated Rollback', desc: 'Health checks and automatic rollback' }
+                    ],
+                    planned: ['Google Cloud Professional DevOps Engineer']
+                },
+                {
+                    title: 'Cost Optimization',
+                    progress: 45,
+                    status: 'planned',
+                    courses: [],
+                    certifications: [],
+                    projects: [],
+                    planned: [
+                        'AWS Cost Optimization (A Cloud Guru)',
+                        'FinOps Certified Practitioner',
+                        'Project: Cloud Cost Audit and Optimization',
+                        'Project: Auto-scaling Cost Reduction Strategy'
+                    ]
+                }
+            ],
+            'ai-engineer': [
+                {
+                    title: 'Python & Scientific Computing',
+                    progress: 95,
+                    status: 'completed',
+                    courses: [
+                        'Python for Data Science (Udemy)',
+                        'Scientific Computing with Python (freeCodeCamp)',
+                        'NumPy, Pandas, Matplotlib (DataCamp)'
+                    ],
+                    certifications: [
+                        'PCAP - Python Certified Associate'
+                    ],
+                    projects: [
+                        { title: 'Kaggle Dataset Analysis', desc: 'Comprehensive data exploration and visualization' },
+                        { title: 'Interactive Dashboard', desc: 'Built with Plotly and Dash' },
+                        { title: 'Statistical Analysis Tool', desc: 'Real-world data statistical modeling' }
+                    ],
+                    planned: []
+                },
+                {
+                    title: 'Machine Learning Fundamentals',
+                    progress: 85,
+                    status: 'completed',
+                    courses: [
+                        'Machine Learning Specialization (Coursera - Andrew Ng)',
+                        'Applied Machine Learning (Michigan)',
+                        'Fast.ai Practical Deep Learning'
+                    ],
+                    certifications: [
+                        'AWS Certified Machine Learning Specialty',
+                        'Google Cloud Professional ML Engineer'
+                    ],
+                    projects: [
+                        { title: 'House Price Prediction', desc: 'Regression model with feature engineering' },
+                        { title: 'Customer Churn Prediction', desc: 'Classification with ensemble methods' },
+                        { title: 'Recommendation System', desc: 'Collaborative filtering implementation' }
+                    ],
+                    planned: ['Microsoft Azure AI Engineer Associate']
+                },
+                {
+                    title: 'Deep Learning & Neural Networks',
+                    progress: 80,
+                    status: 'completed',
+                    courses: [
+                        'Deep Learning Specialization (Coursera)',
+                        'Practical Deep Learning (Fast.ai)',
+                        'TensorFlow Developer (DeepLearning.AI)'
+                    ],
+                    certifications: [
+                        'TensorFlow Developer Certificate'
+                    ],
+                    projects: [
+                        { title: 'Image Classifier', desc: 'CNN for multi-class image classification' },
+                        { title: 'Sentiment Analysis', desc: 'LSTM model for text sentiment' },
+                        { title: 'Transfer Learning App', desc: 'Fine-tuned pre-trained models' }
+                    ],
+                    planned: ['PyTorch Certification']
+                },
+                {
+                    title: 'Natural Language Processing',
+                    progress: 75,
+                    status: 'in-progress',
+                    courses: [
+                        'NLP Specialization (Coursera)',
+                        'NLP with Transformers (Hugging Face)',
+                        'Advanced NLP with spaCy'
+                    ],
+                    certifications: [
+                        'Hugging Face Course Certificate'
+                    ],
+                    projects: [
+                        { title: 'Transformer Chatbot', desc: 'Built using BERT and GPT' },
+                        { title: 'Text Summarization', desc: 'Extractive and abstractive methods' },
+                        { title: 'Named Entity Recognition', desc: 'Custom NER for document processing' }
+                    ],
+                    planned: ['Question-Answering System Project']
+                },
+                {
+                    title: 'Computer Vision',
+                    progress: 70,
+                    status: 'in-progress',
+                    courses: [
+                        'Deep Learning for CV (Michigan)',
+                        'Computer Vision Nanodegree (Udacity)',
+                        'PyTorch for Computer Vision'
+                    ],
+                    certifications: [],
+                    projects: [
+                        { title: 'Object Detection', desc: 'YOLO implementation for real-time detection' },
+                        { title: 'Facial Recognition', desc: 'Face detection and verification system' },
+                        { title: 'Medical Image Segmentation', desc: 'U-Net for medical imaging' }
+                    ],
+                    planned: ['Pose Estimation Project', 'Advanced CV Certification']
+                },
+                {
+                    title: 'MLOps & Model Deployment',
+                    progress: 65,
+                    status: 'in-progress',
+                    courses: [
+                        'ML Engineering for Production (DeepLearning.AI)',
+                        'MLOps Fundamentals (DataCamp)',
+                        'Full Stack Deep Learning'
+                    ],
+                    certifications: [],
+                    projects: [
+                        { title: 'REST API Deployment', desc: 'FastAPI for model serving' },
+                        { title: 'CI/CD for ML', desc: 'Automated model training and deployment' },
+                        { title: 'Model Monitoring', desc: 'Drift detection and performance tracking' }
+                    ],
+                    planned: ['MLOps Professional Certificate', 'Model Registry System']
+                },
+                {
+                    title: 'Large Language Models & GenAI',
+                    progress: 60,
+                    status: 'in-progress',
+                    courses: [
+                        'Generative AI with LLMs (DeepLearning.AI)',
+                        'LangChain Development',
+                        'Prompt Engineering (Vanderbilt)'
+                    ],
+                    certifications: [],
+                    projects: [
+                        { title: 'RAG Application', desc: 'Retrieval Augmented Generation system' },
+                        { title: 'Fine-tuned LLM', desc: 'Domain-specific language model' },
+                        { title: 'Document Q&A', desc: 'LangChain-based question answering' }
+                    ],
+                    planned: ['AWS Certified AI Practitioner', 'Prompt Engineering Framework']
+                },
+                {
+                    title: 'Model Optimization',
+                    progress: 50,
+                    status: 'in-progress',
+                    courses: [
+                        'TinyML (Harvard)',
+                        'Model Compression (Udacity)'
+                    ],
+                    certifications: [],
+                    projects: [
+                        { title: 'Model Quantization', desc: 'Optimized for mobile deployment' },
+                        { title: 'Neural Network Pruning', desc: 'Reduced model size by 60%' }
+                    ],
+                    planned: ['Ensemble Model Project', 'Inference Optimization Course']
+                },
+                {
+                    title: 'Reinforcement Learning',
+                    progress: 30,
+                    status: 'planned',
+                    courses: [],
+                    certifications: [],
+                    projects: [],
+                    planned: [
+                        'RL Specialization (Coursera - Alberta)',
+                        'Deep RL (UC Berkeley)',
+                        'AWS DeepRacer Certificate',
+                        'Project: Game Playing Agent',
+                        'Project: Recommendation System with Bandits'
+                    ]
+                }
+            ]
+        };
+
+        let currentRole = 'data-engineer';
+        let currentFilter = 'all';
+
+        function renderSkills(role, filter) {
+            const container = document.getElementById(`${role}-skills`);
+            container.innerHTML = '';
+            
+            const skills = skillsData[role].filter(skill => {
+                if (filter === 'all') return true;
+                return skill.status === filter;
+            });
+
+            skills.forEach((skill, index) => {
+                const card = document.createElement('div');
+                card.className = 'skill-card';
+                card.setAttribute('data-status', skill.status);
+                
+                const statusBadge = skill.status === 'completed' ? 'status-completed' : 
+                                   skill.status === 'in-progress' ? 'status-in-progress' : 
+                                   'status-planned';
+                
+                const statusText = skill.status === 'completed' ? 'Completed' : 
+                                  skill.status === 'in-progress' ? 'In Progress' : 
+                                  'Planned';
+
+                card.innerHTML = `
+                    <div class="skill-header">
+                        <div class="skill-title">${skill.title}</div>
+                        <div class="skill-status">
+                            <span class="status-badge ${statusBadge}">${statusText}</span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${skill.progress}%"></div>
+                        </div>
+                        <div class="progress-text">${skill.progress}% Complete</div>
+                    </div>
+                    <div class="skill-details">
+                        ${skill.courses.length > 0 ? `
+                        <div class="detail-section">
+                            <h4>📚 Completed Courses</h4>
+                            <ul class="item-list">
+                                ${skill.courses.map(c => `<li>${c}</li>`).join('')}
+                            </ul>
+                        </div>
+                        ` : ''}
+                        
+                        ${skill.certifications.length > 0 ? `
+                        <div class="detail-section">
+                            <h4>🏆 Certifications</h4>
+                            <ul class="item-list">
+                                ${skill.certifications.map(c => `<li>${c}</li>`).join('')}
+                            </ul>
+                        </div>
+                        ` : ''}
+                        
+                        ${skill.projects.length > 0 ? `
+                        <div class="detail-section">
+                            <h4>🚀 Projects</h4>
+                            <div class="projects-grid">
+                                ${skill.projects.map(p => `
+                                    <div class="project-card">
+                                        <div class="project-title">${p.title}</div>
+                                        <div class="project-desc">${p.desc}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        ${skill.planned.length > 0 ? `
+                        <div class="detail-section">
+                            <h4>📅 Planned</h4>
+                            <ul class="item-list planned">
+                                ${skill.planned.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    card.classList.toggle('expanded');
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.role-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                
+                const role = tab.getAttribute('data-role');
+                currentRole = role;
+                document.getElementById(role).classList.add('active');
+                renderSkills(role, currentFilter);
+            });
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                currentFilter = btn.getAttribute('data-filter');
+                renderSkills(currentRole, currentFilter);
+            });
+        });
+
+        renderSkills('data-engineer', 'all');
+    </script>
+</body>
+</html>
